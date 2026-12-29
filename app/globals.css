@@ -30,3 +30,4 @@ section { scroll-margin-top: 4rem; }
 /* while the loader reveals the black hole, the page waits out of sight */
 .page { transition: opacity 0.8s; }
 html[data-loading] .page { opacity: 0; transition: none; }
+main { overflow-x: clip; }

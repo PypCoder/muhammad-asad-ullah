@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { BorderBeam } from "./BorderBeam";
 import DigitPad from "./DigitPad";
 import SnakeGame from "./SnakeGame";
 import Starfield from "./Starfield";
@@ -46,6 +47,8 @@ export default function Deck() {
               onClick={() => setStation(s.id)}
               className={`relative rounded-2xl border p-5 text-left transition-colors ${station === s.id ? "border-accent bg-surface" : "border-line hover:border-muted"}`}
             >
+              {/* a light in orbit around the station you are on */}
+              {station === s.id && <BorderBeam size={140} duration={8} borderWidth={2} colorFrom="#fff3dd" colorTo="#ff8a2a" />}
               <span className="text-xs text-accent">Station {i + 1}</span>
               <span className="mt-1 block font-display text-xl">{s.name}</span>
               <span className="mt-1 block text-sm text-muted">{s.line}</span>

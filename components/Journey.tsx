@@ -5,8 +5,7 @@ import { useLenis } from "lenis/react";
 import { useMotionValue, useScroll } from "motion/react";
 import BlackHole from "./BlackHole";
 import Fall from "./Fall";
-import Hud from "./Hud";
-import Nav from "./Nav";
+import Trajectory from "./Trajectory";
 
 export default function Journey({ children }: { children: React.ReactNode }) {
   const [crossed, setCrossed] = useState(false);
@@ -57,9 +56,9 @@ export default function Journey({ children }: { children: React.ReactNode }) {
       <BlackHole fall={fall} depth={depth} inside={crossed} />
       {/* faded out while the loading screen reveals the black hole */}
       <div className="page">
-        {crossed ? <Nav /> : <Fall fall={fall} onCross={cross} />}
-        <main>{children}</main>
-        {crossed && <Hud depth={depth} />}
+        {crossed ? <Trajectory depth={depth} /> : <Fall fall={fall} onCross={cross} />}
+        {/* room for the flight path: below on phones, to the right on mid-size screens */}
+        <main className={crossed ? "max-md:pb-24 md:max-xl:pr-14" : undefined}>{children}</main>
       </div>
     </>
   );

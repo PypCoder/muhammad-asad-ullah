@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { home, moon, Rocket } from "./Flight";
 import Reveal from "./Reveal";
+import Gravity from "./Gravity";
 
 // The one thing not falling: a ship, still on its pad, with somewhere else to go
 export default function Dock() {
@@ -13,7 +14,7 @@ export default function Dock() {
     <section id="dock" className="relative flex flex-col items-center overflow-hidden pt-12 text-center">
       <Reveal className="relative z-10 px-6">
         <p className="text-sm text-accent">Everything here is falling</p>
-        <h2 className="h2 mt-3">Except one ship.</h2>
+        <h2 className="h2 mt-3"><Gravity text="Except one ship." /></h2>
         <p className="mx-auto mt-4 max-w-md text-muted">There is still a way out. Fly to the playground, draw a digit for my network or race my agent.</p>
         {/* Flight.tsx turns this click into a launch */}
         <a
